@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICDO — Social Media Analytics Report 2025–26</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,300;1,9..144,400&family=Geist+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg:#070810;--s0:#0d0e18;--s1:#12131f;--s2:#191a28;--s3:#22233a;
+  --line:#282940;--txt:#dde0f5;--sub:#8589b0;--dim:#454660;
+  --fb:#6ca3ff;--ig:#ff7b5c;--li:#42c8f5;
+  --em:#c8b4ff;--gr:#5ce8a8;--ye:#f5c842;--pk:#ff5ba0;--rd:#ff5252;
+  --r:12px;--rs:7px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Outfit',sans-serif;font-size:14px;line-height:1.6;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9999}
+.shell{max-width:1340px;margin:0 auto;padding:0 36px 100px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:12px}
+.brand-row{display:flex;align-items:center;gap:12px}
+.brand-mark{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--fb),var(--em));display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:#fff}
+.brand-name{font-size:13px;font-weight:600;color:var(--txt)}
+.brand-sub{font-size:11px;color:var(--sub)}
+.topbar-meta{font-family:'Geist Mono',monospace;font-size:11px;color:var(--dim);text-align:right}
+.hero{padding:80px 0 60px}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--em);margin-bottom:24px}
+.hero-eyebrow::after{content:'';flex:0 0 40px;height:1px;background:var(--em);opacity:.5}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(48px,7vw,88px);font-weight:300;line-height:.95;color:#fff;letter-spacing:-.02em;margin-bottom:28px}
+.hero h1 em{font-style:italic;color:var(--em)}
+.hero h1 .ul{display:inline-block;position:relative}
+.hero h1 .ul::after{content:'';position:absolute;bottom:4px;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--fb),var(--ig),var(--li));border-radius:2px}
+.hero-desc{font-size:15px;color:var(--sub);max-width:540px;line-height:1.75;margin-bottom:40px}
+.hero-stats{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--s1);flex-wrap:wrap}
+.hs{flex:1;min-width:130px;padding:18px 22px;border-right:1px solid var(--line)}
+.hs:last-child{border-right:none}
+.hs-lbl{font-family:'Geist Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);margin-bottom:7px}
+.hs-val{font-family:'Fraunces',serif;font-size:26px;font-weight:400;color:#fff;line-height:1}
+.hs-sub{font-size:11px;color:var(--sub);margin-top:3px}
+.nav{display:flex;gap:4px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:5px;margin-bottom:48px;flex-wrap:wrap}
+.nb{flex:1;min-width:90px;padding:9px 14px;border-radius:var(--rs);border:none;background:transparent;color:var(--sub);font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap;text-align:center}
+.nb:hover{color:var(--txt);background:var(--s2)}
+.nb.on{background:var(--s3);color:#fff;box-shadow:0 1px 6px #00000060}
+.page{display:none}
+.page.on{display:block;animation:rise .28s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.sh{display:flex;align-items:baseline;gap:14px;margin:52px 0 18px}
+.sh-n{font-family:'Geist Mono',monospace;font-size:10px;color:var(--em);letter-spacing:.1em;flex-shrink:0}
+.sh-t{font-family:'Fraunces',serif;font-size:24px;font-weight:300;color:#fff;letter-spacing:-.01em}
+.sh-l{flex:1;height:1px;background:var(--line)}
+.kpi-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:10px}
+.kpi{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;position:relative;overflow:hidden;transition:border-color .2s,box-shadow .2s;cursor:default}
+.kpi:hover{border-color:var(--dim);box-shadow:0 4px 20px #00000040}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.kpi.fb::before{background:var(--fb)}.kpi.ig::before{background:var(--ig)}.kpi.li::before{background:var(--li)}
+.kpi.em::before{background:var(--em)}.kpi.gr::before{background:var(--gr)}.kpi.ye::before{background:var(--ye)}
+.kpi.pk::before{background:var(--pk)}.kpi.rd::before{background:var(--rd)}
+.kpi-lbl{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+.kpi-val{font-family:'Fraunces',serif;font-size:30px;font-weight:400;color:#fff;line-height:1}
+.kpi-note{font-size:11px;color:var(--sub);margin-top:5px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:14px}
+.card-h{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:6px}
+.card-sub{font-size:11px;color:var(--sub);margin-bottom:14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:860px){.g2,.g3{grid-template-columns:1fr}}
+.ch{position:relative;height:230px}
+.ch-sm{position:relative;height:175px}
+.ch-lg{position:relative;height:280px}
+.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th{text-align:left;padding:9px 14px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);border-bottom:1px solid var(--line);font-weight:400}
+.t td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle;line-height:1.5}
+.t tr:last-child td{border-bottom:none}
+.t tbody tr:hover td{background:var(--s2)}
+.good{color:var(--gr);font-weight:600}.warn{color:var(--ye)}.bad{color:var(--rd)}.muted{color:var(--sub);font-size:12px}
+.hb{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.hb:last-child{border-bottom:none}
+.hb-l{width:90px;font-size:12px;color:var(--sub);flex-shrink:0}
+.hb-t{flex:1;height:7px;background:var(--s3);border-radius:4px;overflow:hidden}
+.hb-f{height:100%;border-radius:4px}
+.hb-v{width:44px;text-align:right;font-size:12px;font-weight:600;color:var(--txt);font-family:'Geist Mono',monospace}
+.leg{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.li-i{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--sub)}
+.li-d{width:8px;height:8px;border-radius:50%}
+.pp{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:100px;font-family:'Geist Mono',monospace;font-size:10px;font-weight:500}
+.pp.fb{background:rgba(108,163,255,.1);color:var(--fb);border:1px solid rgba(108,163,255,.25)}
+.pp.ig{background:rgba(255,123,92,.1);color:var(--ig);border:1px solid rgba(255,123,92,.25)}
+.pp.li{background:rgba(66,200,245,.1);color:var(--li);border:1px solid rgba(66,200,245,.25)}
+.gb{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;font-weight:700;font-size:12px;font-family:'Fraunces',serif}
+.gA{background:rgba(92,232,168,.12);color:var(--gr);border:1px solid rgba(92,232,168,.3)}
+.gB{background:rgba(245,200,66,.12);color:var(--ye);border:1px solid rgba(245,200,66,.3)}
+.gC{background:rgba(255,82,82,.12);color:var(--rd);border:1px solid rgba(255,82,82,.3)}
+.ig-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.ic{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:border-color .2s}
+.ic:hover{border-color:var(--dim)}
+.ic.warn{border-left:3px solid var(--rd)}.ic.good{border-left:3px solid var(--gr)}
+.ic.info{border-left:3px solid var(--em)}.ic.note{border-left:3px solid var(--ye)}
+.ic-icon{font-size:20px;margin-bottom:10px}
+.ic-t{font-weight:700;font-size:13px;color:#fff;margin-bottom:6px}
+.ic-b{font-size:12px;color:var(--sub);line-height:1.75}
+.ic-stat{display:inline-block;margin-top:8px;padding:3px 8px;border-radius:4px;background:var(--s2);font-family:'Geist Mono',monospace;font-size:11px;color:var(--ye)}
+.callout{background:var(--s2);border:1px solid var(--line);border-left:3px solid var(--em);border-radius:var(--r);padding:14px 18px;font-size:12px;color:var(--sub);line-height:1.8;margin-bottom:14px}
+.callout strong{color:var(--txt)}.callout.warn{border-left-color:var(--rd)}.callout.good{border-left-color:var(--gr)}
+.fmt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.fmt{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.fmt:hover{box-shadow:0 6px 28px #00000040;border-color:var(--dim)}
+.fmt-head{padding:18px 20px 14px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.fmt-day{font-family:'Geist Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.fmt-name{font-weight:700;font-size:14px;color:#fff}
+.fmt-type{font-size:11px;color:var(--sub);margin-top:2px}
+.fmt-scores{display:flex;gap:5px;flex-shrink:0;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.fmt-body{padding:18px 20px}
+.fmt-sec{margin-bottom:14px}
+.fmt-sec:last-child{margin-bottom:0}
+.fmt-lbl{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.fmt-txt{font-size:12px;color:var(--sub);line-height:1.75}
+.fmt-txt strong{color:var(--txt)}
+.fst-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+.fst{padding:3px 8px;border-radius:4px;background:var(--s2);font-family:'Geist Mono',monospace;font-size:11px}
+.fst.gr{color:var(--gr)}.fst.ye{color:var(--ye)}.fst.rd{color:var(--rd)}.fst.li{color:var(--li)}
+.action{display:flex;gap:18px;align-items:flex-start;padding:20px 0;border-bottom:1px solid var(--line)}
+.action:last-child{border-bottom:none}
+.action-n{width:34px;height:34px;border-radius:50%;background:var(--s3);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:15px;color:var(--sub);flex-shrink:0}
+.action-body{flex:1}
+.action-title{font-weight:700;font-size:14px;color:#fff;margin-bottom:5px}
+.action-desc{font-size:12px;color:var(--sub);line-height:1.75}
+.action-tags{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
+.at{padding:3px 9px;border-radius:100px;font-size:11px}
+.at.urgent{background:rgba(255,82,82,.1);color:var(--rd);border:1px solid rgba(255,82,82,.25)}
+.at.month{background:rgba(245,200,66,.1);color:var(--ye);border:1px solid rgba(245,200,66,.25)}
+.at.ongoing{background:rgba(92,232,168,.1);color:var(--gr);border:1px solid rgba(92,232,168,.25)}
+.at.plat{background:var(--s3);color:var(--sub);border:1px solid var(--line);font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.06em}
+.post-r{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
+.post-r:last-child{border-bottom:none}
+.post-num{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:2px;font-family:'Fraunces',serif}
+.post-info{flex:1}
+.post-title{font-size:12px;color:var(--txt);margin-bottom:6px;line-height:1.5}
+.post-metas{display:flex;flex-wrap:wrap;gap:12px}
+.pm{font-size:11px;color:var(--sub);font-family:'Geist Mono',monospace}
+.pm span{color:var(--txt)}
+.plat-box{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.plat-box-head{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.plat-box-body{padding:16px 20px}
+.plat-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px}
+.plat-row:last-child{border-bottom:none}
+.plat-row-l{color:var(--sub)}
+footer{margin-top:80px;padding:28px 0 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.foot-l{font-family:'Fraunces',serif;font-size:14px;color:var(--sub);font-weight:300;font-style:italic}
+.foot-r{font-family:'Geist Mono',monospace;font-size:10px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<header class="topbar">
+  <div class="brand-row">
+    <div class="brand-mark">I</div>
+    <div><div class="brand-name">ICDO</div><div class="brand-sub">International Cultural Diversity Organization</div></div>
+  </div>
+  <div class="topbar-meta">Social Media Analytics Report<br>01 Nov 2025 – 20 Feb 2026 &middot; 112 days</div>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">Analytics Report &middot; 3 Platforms</div>
+  <h1>Social<br><em>Performance</em><br><span class="ul">Review</span></h1>
+  <p class="hero-desc">A full-spectrum analysis of ICDO's presence on Facebook, Instagram, and LinkedIn — covering reach, engagement, audience demographics, content format performance, and a data-driven action plan.</p>
+  <div class="hero-stats">
+    <div class="hs"><div class="hs-lbl">Combined Reach</div><div class="hs-val">~62K</div><div class="hs-sub">all 3 platforms</div></div>
+    <div class="hs"><div class="hs-lbl">FB Views</div><div class="hs-val">30.6K</div><div class="hs-sub">112 days</div></div>
+    <div class="hs"><div class="hs-lbl">IG Reach</div><div class="hs-val">28.1K</div><div class="hs-sub">unique accounts</div></div>
+    <div class="hs"><div class="hs-lbl">Interactions</div><div class="hs-val">1,801</div><div class="hs-sub">FB + IG combined</div></div>
+    <div class="hs"><div class="hs-lbl">LI Clicks</div><div class="hs-val">57</div><div class="hs-sub">best CTR of all 3</div></div>
+  </div>
+</section>
+
+<nav class="nav">
+  <button class="nb on" onclick="go('overview',this)">Overview</button>
+  <button class="nb" onclick="go('facebook',this)">Facebook</button>
+  <button class="nb" onclick="go('instagram',this)">Instagram</button>
+  <button class="nb" onclick="go('linkedin',this)">LinkedIn</button>
+  <button class="nb" onclick="go('comparison',this)">Comparison</button>
+  <button class="nb" onclick="go('content',this)">Content Strategy</button>
+  <button class="nb" onclick="go('action',this)">Action Plan</button>
+</nav>
+
+
+<!-- OVERVIEW PAGE -->
+<div class="page on" id="page-overview">
+  <div class="sh"><span class="sh-n">00</span><span class="sh-t">At a glance</span><span class="sh-l"></span></div>
+  <div class="kpi-strip">
+    <div class="kpi fb"><div class="kpi-lbl">FB Views</div><div class="kpi-val">30,641</div><div class="kpi-note">avg 274 / day</div></div>
+    <div class="kpi ig"><div class="kpi-lbl">IG Reach</div><div class="kpi-val">28,147</div><div class="kpi-note">avg 251 / day</div></div>
+    <div class="kpi li"><div class="kpi-lbl">LI Impressions</div><div class="kpi-val">3,426</div><div class="kpi-note">~12 posts active</div></div>
+    <div class="kpi gr"><div class="kpi-lbl">IG Interactions</div><div class="kpi-val">1,053</div><div class="kpi-note">+40% vs Facebook</div></div>
+    <div class="kpi em"><div class="kpi-lbl">IG Eng. Rate</div><div class="kpi-val">3.7%</div><div class="kpi-note">vs 2.4% on FB</div></div>
+    <div class="kpi rd"><div class="kpi-lbl">FB Link Clicks</div><div class="kpi-val">5</div><div class="kpi-note">⚠ critical — 112 days</div></div>
+    <div class="kpi ye"><div class="kpi-lbl">LI CTR</div><div class="kpi-val">1.7%</div><div class="kpi-note">×100 vs Facebook</div></div>
+    <div class="kpi pk"><div class="kpi-lbl">New FB Followers</div><div class="kpi-val">56</div><div class="kpi-note">0.18% view→follow</div></div>
+  </div>
+
+  <div class="sh"><span class="sh-n">01</span><span class="sh-t">Monthly performance across all platforms</span><span class="sh-l"></span></div>
+  <div class="card">
+    <div class="card-h">Reach & impressions by month</div>
+    <div class="leg">
+      <div class="li-i"><div class="li-d" style="background:var(--fb)"></div>FB Views</div>
+      <div class="li-i"><div class="li-d" style="background:var(--ig)"></div>IG Reach</div>
+      <div class="li-i"><div class="li-d" style="background:var(--li)"></div>LI Impressions</div>
+    </div>
+    <div class="ch-lg"><canvas id="c-ov-reach"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-h">Monthly interactions — Facebook vs Instagram</div>
+    <div class="card-sub">Instagram consistently outperforms Facebook on interactions despite lower total views</div>
+    <div class="leg">
+      <div class="li-i"><div class="li-d" style="background:var(--ig)"></div>Instagram</div>
+      <div class="li-i"><div class="li-d" style="background:var(--fb)"></div>Facebook</div>
+    </div>
+    <div class="ch"><canvas id="c-ov-inter"></canvas></div>
+  </div>
+
+  <div class="sh"><span class="sh-n">02</span><span class="sh-t">Three platforms, three audiences</span><span class="sh-l"></span></div>
+  <div class="callout">
+    <strong>Critical finding:</strong> Facebook, Instagram, and LinkedIn reach three completely different demographics. Identical content is currently posted to all three — but the audiences are so distinct that a single approach significantly limits performance on each platform. This is the single highest-leverage opportunity.
+  </div>
+  <div class="g3">
+    <div class="card" style="margin-bottom:0;border-color:rgba(108,163,255,.3)">
+      <div class="card-h" style="color:var(--fb)">👍 Facebook</div>
+      <div class="hb"><div class="hb-l">Egypt</div><div class="hb-t"><div class="hb-f" style="width:100%;background:var(--fb)"></div></div><div class="hb-v">24.0%</div></div>
+      <div class="hb"><div class="hb-l">Austria</div><div class="hb-t"><div class="hb-f" style="width:62%;background:var(--fb);opacity:.7"></div></div><div class="hb-v">14.9%</div></div>
+      <div class="hb"><div class="hb-l">Jordan</div><div class="hb-t"><div class="hb-f" style="width:52%;background:var(--fb);opacity:.55"></div></div><div class="hb-v">12.4%</div></div>
+      <div class="hb"><div class="hb-l">Georgia</div><div class="hb-t"><div class="hb-f" style="width:26%;background:var(--fb);opacity:.4"></div></div><div class="hb-v">6.2%</div></div>
+      <div style="margin-top:12px;font-size:11px;color:var(--sub)">Core: <strong style="color:var(--txt)">Women 25–44 (41%)</strong>, MENA-dominant</div>
+    </div>
+    <div class="card" style="margin-bottom:0;border-color:rgba(255,123,92,.3)">
+      <div class="card-h" style="color:var(--ig)">📸 Instagram</div>
+      <div class="hb"><div class="hb-l">Austria</div><div class="hb-t"><div class="hb-f" style="width:100%;background:var(--ig)"></div></div><div class="hb-v">31.1%</div></div>
+      <div class="hb"><div class="hb-l">Mexico</div><div class="hb-t"><div class="hb-f" style="width:30%;background:var(--ig);opacity:.7"></div></div><div class="hb-v">9.2%</div></div>
+      <div class="hb"><div class="hb-l">USA</div><div class="hb-t"><div class="hb-f" style="width:23%;background:var(--ig);opacity:.55"></div></div><div class="hb-v">7.2%</div></div>
+      <div class="hb"><div class="hb-l">Croatia</div><div class="hb-t"><div class="hb-f" style="width:15%;background:var(--ig);opacity:.4"></div></div><div class="hb-v">4.6%</div></div>
+      <div style="margin-top:12px;font-size:11px;color:var(--sub)">Core: <strong style="color:var(--txt)">Women 25–44 (50%)</strong>, Vienna-centric</div>
+    </div>
+    <div class="card" style="margin-bottom:0;border-color:rgba(66,200,245,.3)">
+      <div class="card-h" style="color:var(--li)">💼 LinkedIn</div>
+      <div style="font-size:12px;color:var(--sub);line-height:2.1;padding-top:4px">
+        Inferred from post performance:<br>
+        <span style="color:var(--txt)">→ HR / DEI professionals</span><br>
+        <span style="color:var(--txt)">→ NGO / non-profit sector</span><br>
+        <span style="color:var(--txt)">→ EU policy & partner orgs</span><br>
+        <span style="color:var(--txt)">→ Potential donors & funders</span>
+      </div>
+      <div style="margin-top:12px;font-size:11px;color:var(--sub)">Best CTR: <strong style="color:var(--gr)">1.7% avg</strong> — highest of 3 platforms</div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="sh-n">03</span><span class="sh-t">Monthly summary</span><span class="sh-l"></span></div>
+  <div class="card">
+    <table class="t">
+      <thead><tr><th>Month</th><th>FB Views</th><th>FB Inter.</th><th>FB Eng%</th><th>IG Reach</th><th>IG Inter.</th><th>IG Eng%</th><th>LI Impr.</th><th>Key Signal</th></tr></thead>
+      <tbody>
+        <tr><td><strong>November '25</strong></td><td>5,599</td><td>161</td><td class="muted">2.9%</td><td>10,649</td><td>207</td><td class="muted">1.9%</td><td>~2,000</td><td class="muted">IG reach 1.9× higher than FB</td></tr>
+        <tr><td><strong>December '25</strong></td><td>6,536</td><td>126</td><td class="bad">1.9%</td><td>7,148</td><td>256</td><td class="warn">3.6%</td><td>~1,200</td><td class="warn">FB eng. drops; IG holds steady</td></tr>
+        <tr><td><strong>January '26</strong></td><td class="good">12,345</td><td class="good">214</td><td class="muted">1.7%</td><td>7,283</td><td class="good">357</td><td class="good">4.9%</td><td>~100</td><td class="good">Best month — collab Thursdays drove it</td></tr>
+        <tr><td><strong>February 1–20</strong></td><td>6,161</td><td>130</td><td class="muted">2.1%</td><td>4,895</td><td>233</td><td class="warn">4.8%</td><td>~126</td><td class="muted">Stable pace — LI still inactive</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- FACEBOOK PAGE -->
+<div class="page" id="page-facebook">
+  <div class="kpi-strip">
+    <div class="kpi fb"><div class="kpi-lbl">Total Views</div><div class="kpi-val">30,641</div><div class="kpi-note">112 days</div></div>
+    <div class="kpi gr"><div class="kpi-lbl">Interactions</div><div class="kpi-val">748</div><div class="kpi-note">avg 6.7 / day</div></div>
+    <div class="kpi ye"><div class="kpi-lbl">New Followers</div><div class="kpi-val">56</div><div class="kpi-note">0.5 / day</div></div>
+    <div class="kpi em"><div class="kpi-lbl">Eng. Rate</div><div class="kpi-val">2.4%</div><div class="kpi-note">interactions / views</div></div>
+    <div class="kpi rd"><div class="kpi-lbl">Link Clicks</div><div class="kpi-val">5</div><div class="kpi-note">⚠ 112-day total</div></div>
+    <div class="kpi fb"><div class="kpi-lbl">Peak Day</div><div class="kpi-val">1,273</div><div class="kpi-note">Jan 23 — #FunFact Reel</div></div>
+  </div>
+
+  <div class="sh"><span class="sh-n">01</span><span class="sh-t">Daily views — 112 days</span><span class="sh-l"></span></div>
+  <div class="card">
+    <div class="card-h">Facebook page views per day</div>
+    <div class="card-sub">Jan 23 peak (1,273 views) = Friday #FunFactFriday AI Reel. Jan 29 peak interactions (50) = Thursday collab #Throwback.</div>
+    <div class="ch-lg"><canvas id="c-fb-views"></canvas></div>
+  </div>
+
+  <div class="sh"><span class="sh-n">02</span><span class="sh-t">Interactions & follower growth</span><span class="sh-l"></span></div>
+  <div class="g2">
+    <div class="card"><div class="card-h">Daily interactions</div><div class="ch-sm"><canvas id="c-fb-inter"></canvas></div></div>
+    <div class="card"><div class="card-h">New followers per day</div><div class="ch-sm"><canvas id="c-fb-follows"></canvas></div></div>
+  </div>
+
+  <div class="sh"><span class="sh-n">03</span><span class="sh-t">Top days by views & interactions</span><span class="sh-l"></span></div>
+  <div class="card">
+    <table class="t">
+      <thead><tr><th>#</th><th>Date</th><th>Views</th><th>Format</th><th>Interactions</th><th>New Follows</th><th>Why It Peaked</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Jan 23</td><td class="good">1,273</td><td>Fri · #FunFact AI Reel</td><td>5</td><td>2</td><td class="muted">AI Reel max organic reach — algorithm boosts video</td></tr>
+        <tr><td>2</td><td>Feb 6</td><td>1,037</td><td>Fri · #FunFact AI Reel</td><td>4</td><td>1</td><td class="muted">Pattern confirmed: Fri Reel = peak reach day</td></tr>
+        <tr><td>3</td><td>Feb 13</td><td>939</td><td>Fri · #FunFact AI Reel</td><td>17</td><td>0</td><td class="muted">3rd consecutive strong Friday Reel</td></tr>
+        <tr><td>4</td><td>Jan 8</td><td>891</td><td>Thu · #Throwback collab</td><td class="good">29</td><td class="good">4</td><td class="good">Collab post: partner tag doubled distribution</td></tr>
+        <tr><td>5</td><td>Jan 29</td><td>781</td><td>Thu · #Throwback collab</td><td class="good">50</td><td>2</td><td class="good">Highest-ever interactions — partner collab post</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh"><span class="sh-n">04</span><span class="sh-t">Audience demographics</span><span class="sh-l"></span></div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-h">Age & gender breakdown</div>
+      <div class="leg"><div class="li-i"><div class="li-d" style="background:var(--ig)"></div>Women</div><div class="li-i"><div class="li-d" style="background:var(--fb)"></div>Men</div></div>
+      <div class="ch"><canvas id="c-fb-demo"></canvas></div>
+      <div style="margin-top:12px;font-size:11px;color:var(--sub)">Core: <strong style="color:var(--gr)">Women 25–34 (22.8%)</strong> + Women 35–44 (18.6%) = 41.4% combined</div>
+    </div>
+    <div class="card">
+      <div class="card-h">Top countries</div>
+      <div class="hb"><div class="hb-l">Egypt</div><div class="hb-t"><div class="hb-f" style="width:100%;background:var(--fb)"></div></div><div class="hb-v">24.0%</div></div>
+      <div class="hb"><div class="hb-l">Austria</div><div class="hb-t"><div class="hb-f" style="width:62%;background:var(--fb);opacity:.75"></div></div><div class="hb-v">14.9%</div></div>
+      <div class="hb"><div class="hb-l">Jordan</div><div class="hb-t"><div class="hb-f" style="width:52%;background:var(--fb);opacity:.6"></div></div><div class="hb-v">12.4%</div></div>
+      <div class="hb"><div class="hb-l">Georgia</div><div class="hb-t"><div class="hb-f" style="width:26%;background:var(--fb);opacity:.5"></div></div><div class="hb-v">6.2%</div></div>
+      <div class="hb"><div class="hb-l">Mexico</div><div class="hb-t"><div class="hb-f" style="width:23%;background:var(--fb);opacity:.4"></div></div><div class="hb-v">5.5%</div></div>
+      <div style="margin-top:12px;font-size:11px;color:var(--sub)">Top cities: <strong style="color:var(--txt)">Vienna (11.1%)</strong>, Amman (9.4%), Cairo (8.6%)<br>Egypt + Jordan = <strong style="color:var(--ye)">36.4%</strong> of all followers — MENA majority</div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="sh-n">05</span><span class="sh-t">Key findings & data-backed recommendations</span><span class="sh-l"></span></div>
+  <div class="ig-grid">
+    <div class="ic warn">
+      <div class="ic-icon">🔗</div>
+      <div class="ic-t">5 Clicks in 112 Days — Fix This First</div>
+      <div class="ic-b">30,641 views generated 5 link clicks = 0.016% CTR. This is near-zero conversion. The content reaches people but fails to prompt any action. <strong>Every post needs a specific, frictionless CTA.</strong> Not "visit our website" — but "Click the link in our bio to register for Friday's event (free, 6 spots left)." Urgency and specificity drive clicks.</div>
+      <div class="ic-stat">Target: 15–20 link clicks/month with CTAs</div>
+    </div>
+    <div class="ic warn">
+      <div class="ic-icon">👥</div>
+      <div class="ic-t">Follow Rate Is 3× Below Potential</div>
+      <div class="ic-b">56 followers from 30,641 views = 0.18% conversion. NGO organic benchmark is 0.5–1%. The gap is almost entirely explained by missing follow prompts. <strong>Add "Follow ICDO for weekly cultural insights" to every 3rd post. Test "Follow us → we post every Mon–Fri" as a bio line.</strong> Small wording changes produce measurable lift within 2 weeks.</div>
+      <div class="ic-stat">Current 0.5/day → Target 1.5–2 follows/day</div>
+    </div>
+    <div class="ic good">
+      <div class="ic-icon">🤝</div>
+      <div class="ic-t">Thursday Collabs Are Your Highest-Interaction Days</div>
+      <div class="ic-b">Jan 8 (29 interactions, 4 follows) and Jan 29 (50 interactions, highest ever) were both Thursday #ThrowbackThursday collab posts. <strong>Partner tags effectively double your distribution at zero cost — each tag brings their follower base into view.</strong> Collab posts should be the planned anchors of the weekly schedule, not an occasional addition.</div>
+      <div class="ic-stat">Jan 29 collab: 50 interactions — all-time record</div>
+    </div>
+    <div class="ic note">
+      <div class="ic-icon">🌍</div>
+      <div class="ic-t">MENA Audience Is Underserved</div>
+      <div class="ic-b">Egypt + Jordan = 36.4% of your Facebook audience. These followers are engaged but receiving content that doesn't specifically address their regional context. <strong>One bilingual (English + Arabic) caption per week, or one post per month specifically about a MENA cultural topic, would strongly signal relevance</strong> and likely push engagement rate from 2.4% toward 4–5% within this segment.</div>
+      <div class="ic-stat">36.4% MENA audience — currently no MENA-specific content</div>
+    </div>
+  </div>
+</div>
+
+<!-- INSTAGRAM PAGE -->
+<div class="page" id="page-instagram">
+  <div class="kpi-strip">
+    <div class="kpi ig"><div class="kpi-lbl">Total Reach</div><div class="kpi-val">28,147</div><div class="kpi-note">unique accounts</div></div>
+    <div class="kpi pk"><div class="kpi-lbl">Interactions</div><div class="kpi-val">1,053</div><div class="kpi-note">+40% vs Facebook</div></div>
+    <div class="kpi gr"><div class="kpi-lbl">Eng. Rate</div><div class="kpi-val">3.7%</div><div class="kpi-note">vs 2.4% on FB</div></div>
+    <div class="kpi ye"><div class="kpi-lbl">Avg Daily Reach</div><div class="kpi-val">251</div><div class="kpi-note">per day average</div></div>
+    <div class="kpi em"><div class="kpi-lbl">New Followers</div><div class="kpi-val">27</div><div class="kpi-note">Jan 23–Feb 20 only</div></div>
+    <div class="kpi ig"><div class="kpi-lbl">Peak Day</div><div class="kpi-val">700</div><div class="kpi-note">Nov 10 — Reel</div></div>
+  </div>
+
+  <div class="sh"><span class="sh-n">01</span><span class="sh-t">Daily reach — full period</span><span class="sh-l"></span></div>
+  <div class="card">
+    <div class="card-h">Instagram daily reach — Nov 2025 to Feb 2026</div>
+    <div class="card-sub">Peak 700 on Nov 10. Consistent weekly spikes on Fridays. Stable despite slight raw reach decline — engagement rate actually improved month-over-month.</div>
+    <div class="ch-lg"><canvas id="c-ig-reach"></canvas></div>
+  </div>
+
+  <div class="sh"><span class="sh-n">02</span><span class="sh-t">Interactions & day-of-week patterns</span><span class="sh-l"></span></div>
+  <div class="g2">
+    <div class="card"><div class="card-h">Daily interactions</div><div class="ch-sm"><canvas id="c-ig-inter"></canvas></div></div>
+    <div class="card">
+      <div class="card-h">Average interactions by day of week</div>
+      <div class="card-sub">Friday dominates — confirms Reels as the top-performing format by a clear margin</div>
+      <div class="ch-sm"><canvas id="c-ig-dow"></canvas></div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="sh-n">03</span><span class="sh-t">Audience demographics</span><span class="sh-l"></span></div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-h">Age & gender breakdown</div>
+      <div class="leg"><div class="li-i"><div class="li-d" style="background:var(--ig)"></div>Women</div><div class="li-i"><div class="li-d" style="background:var(--fb)"></div>Men</div></div>
+      <div class="ch"><canvas id="c-ig-demo"></canvas></div>
+      <div style="margin-top:12px;font-size:11px;color:var(--sub)">Core: <strong style="color:var(--gr)">Women 25–44 = 50.3%</strong> — most precisely defined audience of all 3 platforms</div>
+    </div>
+    <div class="card">
+      <div class="card-h">Top countries & cities</div>
+      <div style="font-family:'Geist Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px">Countries</div>
+      <div class="hb"><div class="hb-l">Austria</div><div class="hb-t"><div class="hb-f" style="width:100%;background:var(--ig)"></div></div><div class="hb-v">31.1%</div></div>
+      <div class="hb"><div class="hb-l">Mexico</div><div class="hb-t"><div class="hb-f" style="width:30%;background:var(--ig);opacity:.7"></div></div><div class="hb-v">9.2%</div></div>
+      <div class="hb"><div class="hb-l">USA</div><div class="hb-t"><div class="hb-f" style="width:23%;background:var(--ig);opacity:.55"></div></div><div class="hb-v">7.2%</div></div>
+      <div class="hb"><div class="hb-l">Croatia</div><div class="hb-t"><div class="hb-f" style="width:15%;background:var(--ig);opacity:.4"></div></div><div class="hb-v">4.6%</div></div>
+      <div style="font-family:'Geist Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;margin:12px 0 8px">Cities</div>
+      <div class="hb"><div class="hb-l">Vienna</div><div class="hb-t"><div class="hb-f" style="width:100%;background:var(--ig);opacity:.65"></div></div><div class="hb-v">25.8%</div></div>
+      <div class="hb"><div class="hb-l">Zagreb</div><div class="hb-t"><div class="hb-f" style="width:11%;background:var(--ig);opacity:.45"></div></div><div class="hb-v">2.8%</div></div>
+      <div class="hb"><div class="hb-l">Mex. City</div><div class="hb-t"><div class="hb-f" style="width:9%;background:var(--ig);opacity:.4"></div></div><div class="hb-v">2.3%</div></div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="sh-n">04</span><span class="sh-t">Key findings & data-backed recommendations</span><span class="sh-l"></span></div>
+  <div class="ig-grid">
+    <div class="ic good">
+      <div class="ic-icon">⭐</div>
+      <div class="ic-t">Your Strongest Platform — Invest Here</div>
+      <div class="ic-b">Instagram beats Facebook on every engagement metric: +40% interactions, 54% higher engagement rate, faster follower growth. <strong>This is your primary community-building platform and should receive the most creative investment.</strong> The Vienna-centric audience (25.8% of city data) is ICDO's most directly relevant local constituency.</div>
+      <div class="ic-stat">3.7% eng. rate — NGO industry avg is ~2.5%</div>
+    </div>
+    <div class="ic good">
+      <div class="ic-icon">🎬</div>
+      <div class="ic-t">Reels Are Your Growth Engine — Use More</div>
+      <div class="ic-b">Friday #FunFactFriday AI Reels consistently produce the highest reach of the week. Friday avg interactions: 14.8 vs Wednesday avg: 6.1 — a 2.4× difference. <strong>Currently only 1 Reel per week. Adding a second on Tuesday (#TravelTuesdaySpotlight as a 20-sec slideshow reel) could realistically push daily reach from 251 to 350+ within 4 weeks.</strong></div>
+      <div class="ic-stat">Fri avg 14.8 inter. vs Wed avg 6.1 — 2.4× gap</div>
+    </div>
+    <div class="ic note">
+      <div class="ic-icon">🇦🇹</div>
+      <div class="ic-t">Vienna Is Home — Use It as Content</div>
+      <div class="ic-b">1 in 4 of your Instagram followers is in Vienna. <strong>This means your local audience is massive relative to your size. Tag Vienna locations in posts, reference local events, promote ICDO in-person activities specifically on IG.</strong> "We're hosting an event in Vienna next week — join us" is a post that converts to real-world participation, which is ICDO's core mission.</div>
+      <div class="ic-stat">Vienna = 25.8% of city data — massive local base</div>
+    </div>
+    <div class="ic warn">
+      <div class="ic-icon">💬</div>
+      <div class="ic-t">Turn Likes Into Comments</div>
+      <div class="ic-b">Engagement is currently mostly likes. Instagram's algorithm weights comments 6× more than likes for distribution. <strong>End every caption with a specific, easy-to-answer question:</strong> "Which fact surprised you most? Comment the number 👇" or "Tag someone who needs to see this." This costs no extra production time and can double algorithmic reach within the same follower base.</div>
+      <div class="ic-stat">Comment = 6× algorithmic weight vs like</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- LINKEDIN PAGE -->
+<div class="page" id="page-linkedin">
+  <div class="callout warn">
+    <strong>Context:</strong> LinkedIn was actively posted for ~2–3 weeks, then paused. This analysis covers 12 organic posts. LinkedIn penalizes inconsistency more severely than Facebook or Instagram — the page has "cooled down" and needs a deliberate restart strategy.
+  </div>
+  <div class="kpi-strip">
+    <div class="kpi li"><div class="kpi-lbl">Total Impressions</div><div class="kpi-val">3,426</div><div class="kpi-note">12 posts active</div></div>
+    <div class="kpi gr"><div class="kpi-lbl">Total Clicks</div><div class="kpi-val">57</div><div class="kpi-note">best CTR of 3 platforms</div></div>
+    <div class="kpi ye"><div class="kpi-lbl">Avg Impr./Post</div><div class="kpi-val">285</div><div class="kpi-note">per post average</div></div>
+    <div class="kpi li"><div class="kpi-lbl">Best Post</div><div class="kpi-val">527</div><div class="kpi-note">D&amp;I data carousel</div></div>
+    <div class="kpi em"><div class="kpi-lbl">Avg CTR</div><div class="kpi-val">1.7%</div><div class="kpi-note">vs 0.016% on Facebook</div></div>
+    <div class="kpi rd"><div class="kpi-lbl">Avg Reactions</div><div class="kpi-val">~2.5</div><div class="kpi-note">⚠ needs improvement</div></div>
+  </div>
+
+  <div class="sh"><span class="sh-n">01</span><span class="sh-t">All 12 posts — impressions & clicks</span><span class="sh-l"></span></div>
+  <div class="card">
+    <div class="card-h">LinkedIn post-by-post performance</div>
+    <div class="card-sub">Click bars scaled ×10 for readability. Hover for exact values.</div>
+    <div class="leg">
+      <div class="li-i"><div class="li-d" style="background:var(--li)"></div>Impressions</div>
+      <div class="li-i"><div class="li-d" style="background:var(--gr)"></div>Clicks (×10 scale)</div>
+    </div>
+    <div class="ch-lg"><canvas id="c-li-posts"></canvas></div>
+  </div>
+
+  <div class="sh"><span class="sh-n">02</span><span class="sh-t">Notable posts breakdown</span><span class="sh-l"></span></div>
+  <div class="card">
+    <div class="post-r">
+      <div class="post-num" style="background:var(--gr);color:#000">1</div>
+      <div class="post-info">
+        <div class="post-title">🏆 "Is your company leaving a 36% profit advantage on the table?" — D&I Data Carousel (McKinsey / BCG / Harvard)</div>
+        <div class="post-metas">
+          <div class="pm">Impressions: <span class="good">527</span></div>
+          <div class="pm">Clicks: <span class="good">11</span></div>
+          <div class="pm">Eng. Rate: <span class="good">~4%</span></div>
+          <div class="pm">Format: <span>Data carousel</span></div>
+          <div class="pm">Why it worked: <span>Business case framing + credible data sources + strong hook</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="post-r">
+      <div class="post-num" style="background:var(--ye);color:#000">2</div>
+      <div class="post-info">
+        <div class="post-title">Human Rights Day — Community Stories Carousel (swipe-through personal accounts)</div>
+        <div class="post-metas">
+          <div class="pm">Impressions: <span>292</span></div>
+          <div class="pm">Clicks: <span class="warn">13</span></div>
+          <div class="pm">Reactions: <span class="warn">9</span></div>
+          <div class="pm">Why it worked: <span>Emotional storytelling drives saves + reactions on LI</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="post-r">
+      <div class="post-num" style="background:var(--li);color:#000">3</div>
+      <div class="post-info">
+        <div class="post-title">Intersectionality in the Workplace — carousel with workplace examples and terminology</div>
+        <div class="post-metas">
+          <div class="pm">Impressions: <span>271</span></div>
+          <div class="pm">Unique Impr.: <span class="good">92</span></div>
+          <div class="pm">Est. CTR: <span class="good">~34%</span></div>
+          <div class="pm">Note: <span>Anomalously high — likely reshared within professional networks</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="post-r">
+      <div class="post-num" style="background:var(--ig);color:#000">4</div>
+      <div class="post-info">
+        <div class="post-title">CEO Josipa Palac at "Leadership for Green Transition" training, Zadar — personal story post</div>
+        <div class="post-metas">
+          <div class="pm">Impressions: <span>204</span></div>
+          <div class="pm">Unique Impr.: <span class="good">56</span></div>
+          <div class="pm">Unique Ratio: <span class="warn">27.5%</span></div>
+          <div class="pm">Note: <span>Personal posts activate CEO's own network beyond org page followers</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="post-r">
+      <div class="post-num" style="background:var(--dim);color:var(--sub)">↓</div>
+      <div class="post-info">
+        <div class="post-title">Remaining 8 posts — awareness-only content (Disability, Microaggressions, Solidarity, Child Marriage, etc.)</div>
+        <div class="post-metas">
+          <div class="pm">Impressions: <span>161–239</span></div>
+          <div class="pm">Clicks: <span class="bad">1–5</span></div>
+          <div class="pm">Reactions: <span class="bad">0–2</span></div>
+          <div class="pm">Pattern: <span class="muted">Awareness posts without data or personal angle consistently underperform</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="sh-n">03</span><span class="sh-t">Key findings & data-backed recommendations</span><span class="sh-l"></span></div>
+  <div class="ig-grid">
+    <div class="ic good">
+      <div class="ic-icon">📊</div>
+      <div class="ic-t">Data Carousels Are Proven — Scale Them</div>
+      <div class="ic-b">The D&I post (527 impr., 11 clicks) outperforms the average by 85%. The format works because: carousel = higher dwell time, data = credibility, business-case framing = relevance to HR/DEI audience. <strong>Produce at least 1 data carousel per month using research from McKinsey, ILO, Eurostat, or similar — these are your anchor posts.</strong></div>
+      <div class="ic-stat">Best post = 527 impr. vs avg 285 (+85%)</div>
+    </div>
+    <div class="ic good">
+      <div class="ic-icon">🔗</div>
+      <div class="ic-t">Best Traffic Platform — Use It for Conversions</div>
+      <div class="ic-b">57 clicks from 12 posts vs 5 clicks from Facebook over 112 days. LinkedIn's professional audience actively clicks. <strong>Use LinkedIn specifically to promote: website blog posts, annual reports, EU project pages, event registrations, and internship/volunteer calls.</strong> Every post should link to something. This platform uniquely converts impressions to meaningful traffic.</div>
+      <div class="ic-stat">LI CTR 1.7% vs FB 0.016% — ×106 difference</div>
+    </div>
+    <div class="ic good">
+      <div class="ic-icon">👤</div>
+      <div class="ic-t">Named Team Members Expand Reach Beyond Followers</div>
+      <div class="ic-b">The CEO post achieved 56 unique impressions from 204 total (27.5% unique). This means the post reached people outside ICDO's follower base via Josipa's connections. <strong>Build a habit: when any team member attends an event, publishes an article, or has a professional milestone — create a post from their name. Tag them. Ask them to repost from their personal account.</strong></div>
+      <div class="ic-stat">CEO post: 56 unique = 27.5% unique reach ratio</div>
+    </div>
+    <div class="ic warn">
+      <div class="ic-icon">⏸️</div>
+      <div class="ic-t">Restart Strategy — Be Patient With It</div>
+      <div class="ic-b">After the posting pause, LinkedIn's algorithm will have significantly reduced the page's baseline distribution. Expect first posts back to get 40–60% fewer impressions than before the gap. <strong>Restart with the highest-quality content you have (data carousel), not a low-effort post. Then commit to 2×/week for 4 consecutive weeks without exception.</strong> The algorithm rewards sustained consistency above all.</div>
+      <div class="ic-stat">Need 4 weeks 2×/week to rebuild algorithm trust</div>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARISON PAGE -->
+<div class="page" id="page-comparison">
+  <div class="sh"><span class="sh-n">01</span><span class="sh-t">Platform scorecard</span><span class="sh-l"></span></div>
+  <div class="card">
+    <table class="t">
+      <thead><tr><th>Metric</th><th><span class="pp fb">Facebook</span></th><th><span class="pp ig">Instagram</span></th><th><span class="pp li">LinkedIn</span></th><th>Winner</th></tr></thead>
+      <tbody>
+        <tr><td>Total reach / impressions</td><td>30,641</td><td>28,147</td><td>3,426</td><td class="muted">FB (volume only)</td></tr>
+        <tr><td>Content interactions</td><td>748</td><td class="good">1,053</td><td>~30 est.</td><td class="good">IG — +40% vs FB</td></tr>
+        <tr><td>Engagement rate</td><td>2.4%</td><td class="good">3.7%</td><td>~3.2%</td><td class="good">IG</td></tr>
+        <tr><td>Link clicks / CTR</td><td class="bad">5 (0.016%)</td><td>no links in posts</td><td class="good">57 (1.7%)</td><td class="good">LI — ×106 vs FB</td></tr>
+        <tr><td>Follower growth pace</td><td>56 / 112 days</td><td class="good">27 / 28 days</td><td>no data</td><td class="good">IG 2.7× faster</td></tr>
+        <tr><td>Dominant geography</td><td>Egypt 24%</td><td>Austria 31%</td><td>EU professionals</td><td class="warn">All completely different</td></tr>
+        <tr><td>Core demographic</td><td>Women 25–44 (41%)</td><td class="good">Women 25–44 (50%)</td><td>Professionals</td><td class="good">IG most defined</td></tr>
+        <tr><td>Best content format</td><td>Thu collab + Fri Reel</td><td class="good">AI Reels</td><td class="good">Data carousels</td><td>Differs by platform</td></tr>
+        <tr><td>Website traffic potential</td><td class="bad">Near zero</td><td class="warn">Limited (bio link only)</td><td class="good">Highest of three</td><td class="good">LinkedIn</td></tr>
+        <tr><td>Donor/partner acquisition</td><td class="bad">Unlikely</td><td class="bad">Unlikely</td><td class="good">Primary channel</td><td class="good">LinkedIn</td></tr>
+        <tr><td>Local community building</td><td class="warn">Some (Vienna 11%)</td><td class="good">Strong (Vienna 26%)</td><td class="bad">Not applicable</td><td class="good">Instagram</td></tr>
+        <tr><td>Posting consistency</td><td class="good">5 days/week</td><td class="good">5 days/week</td><td class="bad">Paused</td><td class="bad">LI needs restart</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh"><span class="sh-n">02</span><span class="sh-t">Strategic role of each platform</span><span class="sh-l"></span></div>
+  <div class="g3">
+    <div class="plat-box" style="border-color:rgba(108,163,255,.3)">
+      <div class="plat-box-head">
+        <span style="font-size:18px">👍</span>
+        <span style="font-family:'Fraunces',serif;font-size:18px;font-weight:300;color:var(--fb)">Facebook</span>
+      </div>
+      <div class="plat-box-body">
+        <div class="plat-row"><div class="plat-row-l">Priority</div><div class="plat-row-r warn">Medium</div></div>
+        <div class="plat-row"><div class="plat-row-l">Best for</div><div class="plat-row-r">MENA awareness</div></div>
+        <div class="plat-row"><div class="plat-row-l">Audience</div><div class="plat-row-r">Egypt, Jordan, Georgia</div></div>
+        <div class="plat-row"><div class="plat-row-l">Biggest gap</div><div class="plat-row-r bad">Zero link conversion</div></div>
+        <div class="plat-row"><div class="plat-row-l">Quick win</div><div class="plat-row-r">CTA every post</div></div>
+        <div style="margin-top:12px;font-size:12px;color:var(--sub);line-height:1.75">Reliable reach platform. Won't drive website traffic without CTA changes, but serves the MENA audience that IG and LI largely miss.</div>
+      </div>
+    </div>
+    <div class="plat-box" style="border-color:rgba(255,123,92,.3)">
+      <div class="plat-box-head">
+        <span style="font-size:18px">📸</span>
+        <span style="font-family:'Fraunces',serif;font-size:18px;font-weight:300;color:var(--ig)">Instagram</span>
+      </div>
+      <div class="plat-box-body">
+        <div class="plat-row"><div class="plat-row-l">Priority</div><div class="plat-row-r good">High — main platform</div></div>
+        <div class="plat-row"><div class="plat-row-l">Best for</div><div class="plat-row-r">Brand + community</div></div>
+        <div class="plat-row"><div class="plat-row-l">Audience</div><div class="plat-row-r">Vienna, Western Europe</div></div>
+        <div class="plat-row"><div class="plat-row-l">Strength</div><div class="plat-row-r good">Best engagement rate</div></div>
+        <div class="plat-row"><div class="plat-row-l">Opportunity</div><div class="plat-row-r">2nd Reel + Stories daily</div></div>
+        <div style="margin-top:12px;font-size:12px;color:var(--sub);line-height:1.75">Strongest platform by all meaningful metrics. The most directly relevant audience to ICDO's mission. Maximum creative investment belongs here.</div>
+      </div>
+    </div>
+    <div class="plat-box" style="border-color:rgba(66,200,245,.3)">
+      <div class="plat-box-head">
+        <span style="font-size:18px">💼</span>
+        <span style="font-family:'Fraunces',serif;font-size:18px;font-weight:300;color:var(--li)">LinkedIn</span>
+      </div>
+      <div class="plat-box-body">
+        <div class="plat-row"><div class="plat-row-l">Priority</div><div class="plat-row-r warn">Medium — restart needed</div></div>
+        <div class="plat-row"><div class="plat-row-l">Best for</div><div class="plat-row-r">Traffic, donors, partners</div></div>
+        <div class="plat-row"><div class="plat-row-l">Audience</div><div class="plat-row-r">HR, NGO, DEI pros</div></div>
+        <div class="plat-row"><div class="plat-row-l">Strength</div><div class="plat-row-r good">Best CTR by far</div></div>
+        <div class="plat-row"><div class="plat-row-l">Quick win</div><div class="plat-row-r">Resume 2×/week now</div></div>
+        <div style="margin-top:12px;font-size:12px;color:var(--sub);line-height:1.75">Underused but critical for institutional goals. Donors, corporate DEI teams, and EU grant bodies all live on LinkedIn. The CTR data proves this audience acts on what they see.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="sh-n">03</span><span class="sh-t">The identical-content problem</span><span class="sh-l"></span></div>
+  <div class="callout">
+    <strong>Current:</strong> One post → published word-for-word on all three platforms simultaneously.<br><br>
+    <strong>Why this underperforms:</strong> A Cairo-based woman on Facebook, a Vienna-based young professional on Instagram, and a Brussels-based HR director on LinkedIn have completely different expectations of what ICDO's content should say to them. Same visual, different caption = 10 minutes of work that meaningfully improves all three.<br><br>
+    <strong>Practical adaptation guide:</strong> Facebook — add a cultural fact hook relevant to MENA; add Arabic text option. Instagram — open with a question or bold statement; end with a question + emoji CTA. LinkedIn — remove emojis; open with a business or policy insight; link to ICDO website or report.
+  </div>
+</div>
+
+
+<!-- CONTENT STRATEGY PAGE -->
+<div class="page" id="page-content">
+  <div class="callout">
+    <strong>Analysis method:</strong> Each format evaluated on day-of-week engagement patterns (IG), top-performing day data (FB), LinkedIn post-level clicks, and audience alignment. Grades are relative to ICDO's own content mix — not absolute benchmarks.
+  </div>
+
+  <div class="sh"><span class="sh-n">01</span><span class="sh-t">Format deep-dives — strengths & how to level up</span><span class="sh-l"></span></div>
+  <div class="fmt-grid">
+
+    <div class="fmt">
+      <div class="fmt-head">
+        <div>
+          <div class="fmt-day">Monday</div>
+          <div class="fmt-name">#MotivationalMonday</div>
+          <div class="fmt-type">Quotes · Role models · Cultural figures</div>
+        </div>
+        <div class="fmt-scores">
+          <span class="pp fb">FB</span><span class="gb gB">B</span>
+          <span class="pp ig">IG</span><span class="gb gB">B-</span>
+          <span class="pp li">LI</span><span class="gb gC">D</span>
+        </div>
+      </div>
+      <div class="fmt-body">
+        <div class="fmt-sec">
+          <div class="fmt-lbl">What's working</div>
+          <div class="fmt-txt">Maintains consistent rhythm — Monday posts keep the weekly cadence alive. When quotes are from lesser-known cultural figures, they generate curiosity and saves. <strong>The cultural specificity is ICDO's actual differentiator</strong> vs a thousand generic motivational accounts posting the same Rumi quotes.</div>
+          <div class="fst-row"><span class="fst ye">Mon avg IG: ~8.5 interactions</span></div>
+        </div>
+        <div class="fmt-sec">
+          <div class="fmt-lbl">What's limiting it</div>
+          <div class="fmt-txt">Quote posts are the single most saturated content type on social media. Without a distinct angle, the algorithm treats them as low-engagement content and stops distributing. On LinkedIn, motivational quotes almost never perform — wrong platform, wrong audience expectations.</div>
+        </div>
+        <div class="fmt-sec">
+          <div class="fmt-lbl">How to level up</div>
+          <div class="fmt-txt">
+            <strong>1. Add a team voice:</strong> Beneath the quote, add 1 sentence from a team member: "This quote reminds me of [specific ICDO experience] — and here's why it matters for our work." This transforms a generic post into authentic content.<br><br>
+            <strong>2. Drive comments with an easy question:</strong> "What's a cultural quote that changed how you see the world? Drop it below 👇" — low barrier, high comment potential, major algorithmic boost.<br><br>
+            <strong>3. Replace on LinkedIn:</strong> Use Monday on LI to preview the week — "This week at ICDO: [project update or event]." Professionals engage with organizational news, not quotes.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fmt">
+      <div class="fmt-head">
+        <div>
+          <div class="fmt-day">Tuesday</div>
+          <div class="fmt-name">#TravelTuesdaySpotlight</div>
+          <div class="fmt-type">LNOI collabs · Locations · Cultural travel</div>
+        </div>
+        <div class="fmt-scores">
+          <span class="pp fb">FB</span><span class="gb gB">B</span>
+          <span class="pp ig">IG</span><span class="gb gA">A</span>
+          <span class="pp li">LI</span><span class="gb gC">D</span>
+        </div>
+      </div>
+      <div class="fmt-body">
+        <div class="fmt-sec">
+          <div class="fmt-lbl">What's working</div>
+          <div class="fmt-txt">LNOI collaboration is your highest-leverage growth tactic — two audiences, two pages, one post, zero extra cost. The location + cultural angle resonates strongly with the Vienna-centric Instagram audience. <strong>Tuesday is your 2nd-strongest IG day at ~10.2 avg interactions.</strong></div>
+          <div class="fst-row"><span class="fst gr">Tue avg IG: ~10.2 interactions</span><span class="fst li">Collab tag = ~40% extra reach est.</span></div>
+        </div>
+        <div class="fmt-sec">
+          <div class="fmt-lbl">What's limiting it</div>
+          <div class="fmt-txt">Currently static images only. On Instagram, static travel photos compete directly with professional travel photographers who have 100K+ followers. The algorithm doesn't give static posts non-follower distribution — so this format is mostly reaching people who already follow you.</div>
+        </div>
+        <div class="fmt-sec">
+          <div class="fmt-lbl">How to level up</div>
+          <div class="fmt-txt">
+            <strong>1. Convert to a 15–30 sec Reel:</strong> A photo slideshow with text overlay ("5 things you didn't know about [location]") and music takes 20 extra minutes and reaches non-followers. This alone could push Tuesday reach to match or exceed Friday.<br><br>
+            <strong>2. Add a cultural hook that's shareable:</strong> "Vienna has 230+ cultural communities — here's one you've probably never heard of." Educational + surprising = saves and shares, which are the most powerful signals for reach.<br><br>
+            <strong>3. Coordinate a mirror post from LNOI:</strong> Ask LNOI to post on the same day with a Story tag back to ICDO. The reciprocal exposure doubles the collab value.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fmt">
+      <div class="fmt-head">
+        <div>
+          <div class="fmt-day">Wednesday</div>
+          <div class="fmt-name">#WorldWideWednesday</div>
+          <div class="fmt-type">News digest · Global statistics · Weekly recap</div>
+        </div>
+        <div class="fmt-scores">
+          <span class="pp fb">FB</span><span class="gb gC">C</span>
+          <span class="pp ig">IG</span><span class="gb gC">C-</span>
+          <span class="pp li">LI</span><span class="gb gB">B</span>
+        </div>
+      </div>
+      <div class="fmt-body">
+        <div class="fmt-sec">
+          <div class="fmt-lbl">What's working</div>
+          <div class="fmt-txt">Wednesday news content performs better on LinkedIn than the other 4 formats — professionals actively seek global context and statistics. The topic variety (different region each week) builds ICDO's identity as a genuinely global organization rather than only Vienna-focused.</div>
+          <div class="fst-row"><span class="fst rd">Wed avg IG: ~6.1 — lowest of all 5 days</span></div>
+        </div>
+        <div class="fmt-sec">
+          <div class="fmt-lbl">What's limiting it</div>
+          <div class="fmt-txt">News digests generate the lowest emotional response of any format. They inform but don't provoke a reaction. On Instagram, text-heavy static posts are algorithmically invisible. The format in its current form won't generate saves, shares, or comments — the three highest-weight engagement signals.</div>
+        </div>
+        <div class="fmt-sec">
+          <div class="fmt-lbl">How to level up</div>
+          <div class="fmt-txt">
+            <strong>1. "One Number Wednesday" format:</strong> Instead of a news digest, pick ONE striking statistic per week and design the entire post around it. "1 in 3 women in the EU has experienced workplace harassment. That's 60 million people." One number, full visual, emotional response.<br><br>
+            <strong>2. Rebuild as a carousel on IG:</strong> "5 facts about [topic this week]" — one fact per slide, simple design, question on the final slide. Carousels have 3× higher reach than static posts on Instagram. This format also repurposes directly to LinkedIn.<br><br>
+            <strong>3. End with a question on LI:</strong> "What's your organization doing about this? Comment below." Even 3–4 comments signals to LinkedIn's algorithm that the post is generating discussion, boosting its distribution significantly.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fmt">
+      <div class="fmt-head">
+        <div>
+          <div class="fmt-day">Thursday</div>
+          <div class="fmt-name">#ThrowbackThursday</div>
+          <div class="fmt-type">Past ICDO projects · Alumni stories · Events</div>
+        </div>
+        <div class="fmt-scores">
+          <span class="pp fb">FB</span><span class="gb gB">B+</span>
+          <span class="pp ig">IG</span><span class="gb gA">A-</span>
+          <span class="pp li">LI</span><span class="gb gB">B-</span>
+        </div>
+      </div>
+      <div class="fmt-body">
+        <div class="fmt-sec">
+          <div class="fmt-lbl">What's working</div>
+          <div class="fmt-txt">Thursday is ICDO's second-strongest FB day (Jan 8: 891 views, 29 interactions, 4 follows; Jan 29: 781 views, 50 interactions — highest-ever). The collab tag mechanism works: <strong>tagging past participants or partner organizations activates their follower bases.</strong> ICDO's own history is authentic content that builds credibility.</div>
+          <div class="fst-row"><span class="fst gr">Thu avg IG: ~9.4 interactions</span><span class="fst gr">FB Jan 29 throwback: 50 interactions (all-time peak)</span></div>
+        </div>
+        <div class="fmt-sec">
+          <div class="fmt-lbl">What's limiting it</div>
+          <div class="fmt-txt">Throwback posts without participant tags are considerably weaker — the organic reach boost from partner tagging is what drives the format's top performance. When it's just a photo from a past event without any external tag, the post performs closer to baseline.</div>
+        </div>
+        <div class="fmt-sec">
+          <div class="fmt-lbl">How to level up</div>
+          <div class="fmt-txt">
+            <strong>1. Make tagging mandatory for every #Throwback:</strong> Every Thursday post should tag at least 1 person or organization from the archive. Create a simple tagging system — reach out to featured individuals via DM before posting and ask permission to tag. Most will reshare, giving you free organic reach.<br><br>
+            <strong>2. Add a "What happened next" angle:</strong> "In 2022, [name] joined ICDO's cultural exchange program. Here's what they're doing today →" Narrative arc + outcome = saves, comments, and follows from people who identify with the story.<br><br>
+            <strong>3. Use for LinkedIn thought leadership:</strong> "3 years ago we ran [project]. Here's what we learned about [DEI/cultural diversity topic]." Lessons-learned format performs well on LinkedIn's professional audience.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fmt" style="border-color:rgba(255,91,160,.3)">
+      <div class="fmt-head" style="background:rgba(255,91,160,.04)">
+        <div>
+          <div class="fmt-day">Friday — ⭐ TOP PERFORMER</div>
+          <div class="fmt-name">#FunFactFriday</div>
+          <div class="fmt-type">AI video Reels · Cultural facts · Surprising stats</div>
+        </div>
+        <div class="fmt-scores">
+          <span class="pp fb">FB</span><span class="gb gA">A</span>
+          <span class="pp ig">IG</span><span class="gb gA">A+</span>
+          <span class="pp li">LI</span><span class="gb gC">C</span>
+        </div>
+      </div>
+      <div class="fmt-body">
+        <div class="fmt-sec">
+          <div class="fmt-lbl">What's working — and why</div>
+          <div class="fmt-txt">Friday is ICDO's highest-performing day across both platforms. IG avg 14.8 interactions — 2.4× higher than Wednesday. FB peak days (Jan 23: 1,273 views; Feb 6: 1,037; Feb 13: 939) are all Fridays. <strong>The AI Reel format is doing real algorithmic work: Instagram distributes Reels to non-followers by default, creating organic growth that static posts cannot.</strong> The "surprising cultural fact" angle drives saves — users bookmark for later reading, and saves are the strongest engagement signal on IG.</div>
+          <div class="fst-row"><span class="fst gr">Fri avg IG: ~14.8 interactions</span><span class="fst gr">FB Jan 23: 1,273 views (all-time peak)</span><span class="fst rd">Wed avg: ~6.1 for comparison</span></div>
+        </div>
+        <div class="fmt-sec">
+          <div class="fmt-lbl">What's limiting it</div>
+          <div class="fmt-txt">One Reel per week means you're only activating the algorithm's non-follower distribution once weekly. The format's strong performance suggests more frequency would yield compounding returns. On LinkedIn, AI Reels don't translate — the professional feed doesn't reward entertainment-first video in the same way.</div>
+        </div>
+        <div class="fmt-sec">
+          <div class="fmt-lbl">How to level up</div>
+          <div class="fmt-txt">
+            <strong>1. Add a second Reel on Tuesday (#TravelTuesdaySpotlight):</strong> The travel + culture angle is perfect for short video. Even a 15-second photo slideshow with subtitles and music qualifies. Two Reels per week = two opportunities for non-follower distribution = meaningful reach growth.<br><br>
+            <strong>2. Improve the hook in the first 2 seconds:</strong> Instagram decides whether to distribute a Reel in the first 2 seconds. Start with the most surprising element: "99% of people don't know this about [culture]" or "The [country] tradition that shocked the internet." Bold text overlay before any context.<br><br>
+            <strong>3. Add a save prompt:</strong> End every Reel with "Save this for your next dinner party conversation 🔖" — directly prompting saves, which tell the algorithm the content has lasting value and extends distribution for days after posting.<br><br>
+            <strong>4. Create a series format:</strong> "Cultural Myths — Debunked" or "Things You Never Knew About [Region] #3" — numbered series drive follows because people want to see future episodes.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fmt" style="border-color:rgba(66,200,245,.3)">
+      <div class="fmt-head" style="background:rgba(66,200,245,.04)">
+        <div>
+          <div class="fmt-day">LinkedIn — Specific Strategy</div>
+          <div class="fmt-name">LinkedIn Content Plan</div>
+          <div class="fmt-type">Professional formats · DEI data · Thought leadership</div>
+        </div>
+        <div class="fmt-scores">
+          <span class="pp li">LI</span><span class="gb gA">Own plan</span>
+        </div>
+      </div>
+      <div class="fmt-body">
+        <div class="fmt-sec">
+          <div class="fmt-lbl">What works on LinkedIn (from your own data)</div>
+          <div class="fmt-txt">Based on the 12-post analysis: <strong>data carousels outperform everything by 85%+. Personal posts from named team members achieve the highest unique reach ratio (27.5%). Human-story carousels generate the most reactions.</strong> Awareness-only posts consistently underperform. The pattern is clear.</div>
+          <div class="fst-row"><span class="fst gr">Data carousel: 527 impr., 11 clicks</span><span class="fst ye">Personal post: 27.5% unique reach</span><span class="fst rd">Awareness posts: 161–239 impr., 0–2 reactions</span></div>
+        </div>
+        <div class="fmt-sec">
+          <div class="fmt-lbl">Recommended LinkedIn weekly cadence</div>
+          <div class="fmt-txt">
+            <strong>Post 1 (Monday or Tuesday):</strong> Data carousel — one striking DEI/cultural diversity statistic, 5–7 slides, sources cited (McKinsey, ILO, Eurostat), question in CTA: "What's your org doing about this?"<br><br>
+            <strong>Post 2 (Thursday or Friday):</strong> Rotate between: (a) Personal story from CEO/team member at event or on project, (b) Lessons-learned post from a past ICDO project, (c) Volunteer/internship announcement with clear application link, (d) EU project update or partnership announcement.<br><br>
+            <strong>Never post:</strong> Quotes, general awareness text-only posts, repurposed IG content without adaptation, or posts without a link.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sh"><span class="sh-n">02</span><span class="sh-t">Engagement by day of week — Instagram</span><span class="sh-l"></span></div>
+  <div class="card">
+    <div class="card-h">Average interactions per day of week — full 112-day period</div>
+    <div class="card-sub">Friday clearly outperforms all other days — confirms Reels as the primary growth lever</div>
+    <div class="ch-lg"><canvas id="c-dow"></canvas></div>
+  </div>
+</div>
+
+<!-- ACTION PLAN PAGE -->
+<div class="page" id="page-action">
+
+  <div class="sh"><span class="sh-n">01</span><span class="sh-t">This week — urgent fixes</span><span class="sh-l"></span></div>
+  <div class="card">
+    <div class="action">
+      <div class="action-n">1</div>
+      <div class="action-body">
+        <div class="action-title">Add a CTA to every single post — starting today</div>
+        <div class="action-desc">Facebook had 5 link clicks in 112 days from 30,641 views. This is a zero-conversion rate. Every post must end with a specific, low-friction action. Not "visit our website" — but "Read the full story at the link in our bio 🔗", "We have 6 spots left for Friday's event — register now (link in bio)", or "Share this with someone who would find it surprising." Specificity and urgency are what move people. A generic CTA is almost as bad as no CTA.</div>
+        <div class="action-tags">
+          <span class="at urgent">This week</span>
+          <span class="at plat">Facebook</span><span class="at plat">Instagram</span><span class="at plat">LinkedIn</span>
+        </div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-n">2</div>
+      <div class="action-body">
+        <div class="action-title">Set up Linktree in Instagram bio — takes 10 minutes</div>
+        <div class="action-desc">Instagram doesn't allow clickable links in posts. A Linktree (free at linktree.com) consolidates all important links in one bio URL: ICDO website, latest event registration, current volunteer application, latest annual report. Update the active link weekly. Then mention "link in bio 🔗" explicitly in every post caption — most followers don't automatically check the bio. Without this prompt, zero website traffic comes from Instagram.</div>
+        <div class="action-tags">
+          <span class="at urgent">This week</span>
+          <span class="at plat">Instagram</span>
+        </div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-n">3</div>
+      <div class="action-body">
+        <div class="action-title">Resume LinkedIn — start with your best-proven format</div>
+        <div class="action-desc">After the posting pause, LinkedIn's algorithm has significantly reduced the page's organic reach. Restart with a high-quality data carousel (your #1 proven format — D&I statistics with McKinsey/BCG sourcing). Don't restart with a low-effort post. First post back sets expectations for the algorithm. Then commit to 2 posts per week every week for 4 consecutive weeks. Consistency matters more than frequency on LinkedIn — 2 reliable posts beats 5 sporadic ones every time.</div>
+        <div class="action-tags">
+          <span class="at urgent">This week</span>
+          <span class="at plat">LinkedIn</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="sh-n">02</span><span class="sh-t">This month — high-impact improvements</span><span class="sh-l"></span></div>
+  <div class="card">
+    <div class="action">
+      <div class="action-n">4</div>
+      <div class="action-body">
+        <div class="action-title">Convert #TravelTuesdaySpotlight to a Reel</div>
+        <div class="action-desc">Currently the only Reel in your week is Friday. Adding a second Reel on Tuesday activates Instagram's non-follower distribution twice per week instead of once. You don't need professional video — a 15–25 second photo slideshow with music and text overlay ("5 things you didn't know about [country]") qualifies as a Reel and gets the same algorithmic treatment. Estimated reach increase: 30–50% on Tuesdays within 3 weeks of consistent implementation.</div>
+        <div class="action-tags">
+          <span class="at month">This month</span>
+          <span class="at plat">Instagram</span>
+        </div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-n">5</div>
+      <div class="action-body">
+        <div class="action-title">Rebuild #WorldWideWednesday as "One Number Wednesday"</div>
+        <div class="action-desc">Replace the news digest format entirely. Pick one striking statistic per week — design the post around it visually and emotionally. Use a carousel format: slide 1 = the shocking number in large text, slides 2–4 = context and explanation, final slide = a direct question. This format repurposes to LinkedIn identically. Wednesday avg interactions on IG: 6.1 (weakest day). A carousel format could bring this to 10+ within 4 weeks. The key is that one powerful number creates a reaction; a digest of 5 items creates nothing.</div>
+        <div class="action-tags">
+          <span class="at month">This month</span>
+          <span class="at plat">Instagram</span><span class="at plat">LinkedIn</span>
+        </div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-n">6</div>
+      <div class="action-body">
+        <div class="action-title">Post Instagram Stories daily — even just one per day</div>
+        <div class="action-desc">Stories send consistent engagement signals to Instagram's algorithm regardless of whether they're seen by many people. Even one Story per day — a poll ("Which culture should we feature next Friday?"), an event countdown, a behind-the-scenes photo of the ICDO office — tells the algorithm your audience is actively engaging with your content. Accounts that post Stories daily see meaningful improvements in feed post distribution within 2–3 weeks. This is free, fast, and has compounding effects.</div>
+        <div class="action-tags">
+          <span class="at month">This month</span>
+          <span class="at plat">Instagram</span>
+        </div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-n">7</div>
+      <div class="action-body">
+        <div class="action-title">Tag partners & collaborators in every relevant post</div>
+        <div class="action-desc">For every #ThrowbackThursday featuring past participants or partner organizations, and every #TravelTuesdaySpotlight with LNOI — tag them directly in the post (not just the caption). When tagged accounts like, comment, or reshare, you immediately gain access to their entire follower base at zero cost. January's two highest-performing Facebook days (Jan 8: 29 interactions; Jan 29: 50 interactions) were both collab posts. This is your highest-ROI, zero-budget tactic. Make it standard protocol: no collab post without a tag.</div>
+        <div class="action-tags">
+          <span class="at month">This month</span>
+          <span class="at plat">Instagram</span><span class="at plat">Facebook</span><span class="at plat">LinkedIn</span>
+        </div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-n">8</div>
+      <div class="action-body">
+        <div class="action-title">Add a question to the end of every caption</div>
+        <div class="action-desc">Comments are weighted 6× more than likes by Instagram's algorithm, and similarly weighted on Facebook and LinkedIn. Yet current posts rarely end with a question. The question must be easy to answer — not "What do you think about global cultural diversity?" but "Which of these 5 facts surprised you most? Comment the number 👇" or "Tag someone from [this country] who'd find this interesting 👇". Low effort for the follower = high comment volume = major algorithmic boost. Test this for 2 weeks and watch comment count double.</div>
+        <div class="action-tags">
+          <span class="at month">This month</span>
+          <span class="at plat">Instagram</span><span class="at plat">Facebook</span><span class="at plat">LinkedIn</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sh"><span class="sh-n">03</span><span class="sh-t">3-month targets</span><span class="sh-l"></span></div>
+  <div class="card">
+    <table class="t">
+      <thead><tr><th>Platform</th><th>Metric</th><th>Current</th><th>3-Month Target</th><th>How to Get There</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pp ig">IG</span></td><td>Engagement Rate</td><td>3.7%</td><td class="good">5–7%</td><td class="muted">Questions in captions, carousel format, Stories daily</td></tr>
+        <tr><td><span class="pp ig">IG</span></td><td>Daily Reach</td><td>251</td><td class="good">350–420</td><td class="muted">2 Reels/week, consistent Stories, partner tags</td></tr>
+        <tr><td><span class="pp ig">IG</span></td><td>New Follows/Day</td><td>~1/day</td><td class="good">2–3/day</td><td class="muted">Reels to non-followers + follow CTAs</td></tr>
+        <tr><td><span class="pp fb">FB</span></td><td>Engagement Rate</td><td>2.4%</td><td class="good">4–5%</td><td class="muted">CTA every post, question endings, MENA content</td></tr>
+        <tr><td><span class="pp fb">FB</span></td><td>Link Clicks/Month</td><td>~1–2</td><td class="good">15–25</td><td class="muted">Specific CTAs with link in every post</td></tr>
+        <tr><td><span class="pp fb">FB</span></td><td>New Follows/Day</td><td>0.5</td><td class="good">1.5</td><td class="muted">Follow prompts in every 3rd post</td></tr>
+        <tr><td><span class="pp li">LI</span></td><td>Posts/Week</td><td>0 (paused)</td><td class="good">2 consistently</td><td class="muted">Restart now — data carousel first</td></tr>
+        <tr><td><span class="pp li">LI</span></td><td>Avg Impressions/Post</td><td>285</td><td class="good">400–500</td><td class="muted">4 weeks of consistent posting to rebuild algorithm</td></tr>
+        <tr><td><span class="pp li">LI</span></td><td>Avg CTR</td><td>1.7%</td><td class="good">2.5–3%</td><td class="muted">Link in every post, stronger CTAs</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sh"><span class="sh-n">04</span><span class="sh-t">Weekly tracking checklist</span><span class="sh-l"></span></div>
+  <div class="g2">
+    <div class="card">
+      <div class="card-h">Every week (15 min)</div>
+      <div style="font-size:12px;color:var(--sub);line-height:2.5;margin-top:4px">
+        ☐ &nbsp;Which post had the most reach this week?<br>
+        ☐ &nbsp;Which post had the most interactions?<br>
+        ☐ &nbsp;Did any post generate more than 3 comments?<br>
+        ☐ &nbsp;How many link clicks (FB + LI)?<br>
+        ☐ &nbsp;How many new followers across platforms?<br>
+        ☐ &nbsp;What did the best post have that others didn't?
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-h">Every month (30 min)</div>
+      <div style="font-size:12px;color:var(--sub);line-height:2.5;margin-top:4px">
+        ☐ &nbsp;Export data → update monthly numbers<br>
+        ☐ &nbsp;Which format improved vs last month?<br>
+        ☐ &nbsp;Is LinkedIn being posted 2×/week consistently?<br>
+        ☐ &nbsp;Did engagement rate go up or down on each platform?<br>
+        ☐ &nbsp;What's the top-performing day of week this month?<br>
+        ☐ &nbsp;Adjust content calendar based on what's working
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="foot-l">ICDO Social Media Analytics — <em>Nov 2025 – Feb 2026</em></div>
+  <div class="foot-r">Facebook · Instagram · LinkedIn &nbsp;|&nbsp; 112 days &nbsp;|&nbsp; 3 platforms</div>
+</footer>
+
+</div><!-- /shell -->
+
+<script>
+// ── NAV ──
+function go(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('on'));
+  document.getElementById('page-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// ── CHART CONFIG ──
+const FONT = { family: 'Geist Mono', size: 10 };
+const BASE_OPTS = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { display: false },
+    tooltip: {
+      backgroundColor: '#191a28',
+      borderColor: '#282940',
+      borderWidth: 1,
+      titleColor: '#dde0f5',
+      bodyColor: '#8589b0',
+      padding: 10,
+      titleFont: FONT,
+      bodyFont: FONT
+    }
+  },
+  scales: {
+    x: { ticks: { color: '#454660', font: FONT, maxTicksLimit: 12 }, grid: { color: '#28294020' } },
+    y: { ticks: { color: '#454660', font: FONT }, grid: { color: '#282940' } }
+  }
+};
+
+// ── RAW DATA ──
+const DAYS = [];
+let d = new Date('2025-11-01');
+for (let i = 0; i < 112; i++) {
+  DAYS.push(d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }));
+  d.setDate(d.getDate() + 1);
+}
+
+const fbViews = [108,125,188,95,169,261,195,121,106,226,148,173,108,278,108,86,155,98,69,370,319,202,133,282,413,230,170,161,224,138,155,231,167,240,184,327,86,178,130,135,188,124,66,72,109,189,159,429,189,232,95,129,189,379,126,625,254,136,671,487,622,329,136,171,958,650,383,326,891,714,586,192,207,231,153,189,160,101,120,138,178,148,151,1273,201,92,209,137,781,360,447,165,89,192,216,158,758,1037,289,277,196,428,122,245,494,548,939,285,211,805,381,61];
+const fbInter = [1,2,2,2,1,3,3,1,0,7,4,13,0,1,0,1,0,2,0,22,30,8,5,7,29,14,7,11,8,4,2,15,4,4,3,6,0,2,0,1,0,0,0,0,1,2,5,12,8,1,0,5,7,12,1,3,1,3,2,28,26,3,3,1,0,6,10,12,29,8,5,6,2,4,0,13,4,1,4,0,7,0,0,5,0,2,2,2,50,6,8,0,3,6,1,3,26,4,3,8,2,2,5,7,11,3,6,4,11,4,17,2];
+const fbFollows = [1,2,0,0,0,0,1,0,1,2,0,0,3,0,0,0,0,0,0,1,0,1,0,1,2,0,1,0,0,0,0,0,0,1,0,0,0,0,1,1,0,0,1,0,0,0,1,1,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,4,2,1,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,1,1,2,1,0,0,0,1,0,0,0,1,0,0,2,1,0,0,1,0,0,0,0,0,0,0];
+const igReach = [154,180,196,199,393,589,390,333,461,700,580,470,396,493,319,247,389,417,322,461,439,302,238,224,280,230,167,252,241,143,205,155,177,246,301,145,119,120,147,181,164,216,85,108,147,158,362,557,451,147,120,212,509,186,119,476,263,147,160,155,128,196,118,343,275,158,118,280,344,499,142,143,121,174,228,250,359,131,111,147,116,178,146,209,134,78,139,235,273,183,264,111,105,115,484,307,296,402,177,102,131,199,177,286,284,323,146,213,253,207,322,47];
+const igInter = [2,7,9,3,7,29,11,4,6,5,7,5,1,10,2,1,3,7,3,19,9,5,1,4,25,7,3,12,4,5,11,8,12,7,9,5,9,4,9,9,5,6,1,4,6,8,9,27,12,10,7,9,27,14,4,7,10,18,3,1,11,17,0,7,8,10,8,8,17,13,5,2,6,20,19,14,5,2,2,5,5,8,11,9,4,1,5,10,13,10,7,2,0,3,33,14,28,10,1,7,5,7,10,26,14,12,5,7,17,14,22,2];
+
+// ── MONTHLY DATA ──
+const MONTHS = ['November', 'December', 'January', 'February'];
+const fbViewsM = [5599, 6536, 12345, 6161];
+const igReachM = [10649, 7148, 7283, 4895];
+const liImprM  = [2000, 1200, 100, 126];
+const fbInterM = [161, 126, 214, 130];
+const igInterM = [207, 256, 357, 233];
+
+// ── HELPERS ──
+function mkLine(id, data, color, labels, fill=true) {
+  new Chart(id, {
+    type: 'line',
+    data: { labels: labels || DAYS, datasets: [{ data, borderColor: color, backgroundColor: color.replace(')',',0.06)').replace('rgb','rgba'), borderWidth: 1.5, fill, tension: 0.35, pointRadius: 0, pointHoverRadius: 4 }] },
+    options: BASE_OPTS
+  });
+}
+function mkBar(id, data, color, labels) {
+  new Chart(id, {
+    type: 'bar',
+    data: { labels: labels || DAYS, datasets: [{ data, backgroundColor: color, borderRadius: 3 }] },
+    options: BASE_OPTS
+  });
+}
+function mkMultiBar(id, datasets, labels) {
+  new Chart(id, {
+    type: 'bar',
+    data: { labels: labels || MONTHS, datasets },
+    options: { ...BASE_OPTS, plugins: { ...BASE_OPTS.plugins, legend: { display: true, labels: { color: '#8589b0', font: FONT, boxWidth: 10, padding: 16 } } } }
+  });
+}
+
+// ── OVERVIEW CHARTS ──
+mkMultiBar('c-ov-reach', [
+  { label: 'FB Views',      data: fbViewsM, backgroundColor: 'rgba(108,163,255,0.6)', borderRadius: 4 },
+  { label: 'IG Reach',      data: igReachM, backgroundColor: 'rgba(255,123,92,0.6)',  borderRadius: 4 },
+  { label: 'LI Impressions',data: liImprM,  backgroundColor: 'rgba(66,200,245,0.5)',  borderRadius: 4 },
+]);
+mkMultiBar('c-ov-inter', [
+  { label: 'Instagram', data: igInterM, backgroundColor: 'rgba(255,91,160,0.65)', borderRadius: 4 },
+  { label: 'Facebook',  data: fbInterM, backgroundColor: 'rgba(108,163,255,0.5)', borderRadius: 4 },
+]);
+
+// ── FACEBOOK CHARTS ──
+mkLine('c-fb-views',   fbViews,   '#6ca3ff');
+mkBar( 'c-fb-inter',   fbInter,   'rgba(92,232,168,0.65)');
+mkBar( 'c-fb-follows', fbFollows, 'rgba(245,200,66,0.7)');
+
+// FB DEMO chart
+new Chart('c-fb-demo', {
+  type: 'bar',
+  data: {
+    labels: ['18–24','25–34','35–44','45–54','55–64','65+'],
+    datasets: [
+      { label: 'Women', data: [1.1,22.8,18.6,10.3,4.7,2.8], backgroundColor: 'rgba(255,123,92,0.65)', borderRadius: 3 },
+      { label: 'Men',   data: [1.1,16.3,11.7,5.8,3.0,1.8],  backgroundColor: 'rgba(108,163,255,0.5)', borderRadius: 3 },
+    ]
+  },
+  options: { ...BASE_OPTS, plugins: { ...BASE_OPTS.plugins, legend: { display: true, labels: { color: '#8589b0', font: FONT, boxWidth: 10, padding: 14 } } } }
+});
+
+// ── INSTAGRAM CHARTS ──
+mkLine('c-ig-reach', igReach, '#ff7b5c');
+mkBar( 'c-ig-inter', igInter, 'rgba(255,91,160,0.65)');
+
+// DOW chart (IG)
+const dowSum = [0,0,0,0,0,0,0], dowCnt = [0,0,0,0,0,0,0];
+for (let i = 0; i < igInter.length; i++) {
+  const dd = new Date('2025-11-01'); dd.setDate(dd.getDate() + i);
+  const w = dd.getDay(); dowSum[w] += igInter[i]; dowCnt[w]++;
+}
+const dowAvg = dowSum.map((v,i) => dowCnt[i] ? +(v/dowCnt[i]).toFixed(1) : 0);
+const dowColors = ['rgba(69,70,96,0.5)','rgba(200,180,255,0.65)','rgba(108,163,255,0.65)','rgba(92,232,168,0.5)','rgba(245,200,66,0.65)','rgba(255,91,160,0.8)','rgba(69,70,96,0.5)'];
+
+new Chart('c-ig-dow', {
+  type: 'bar',
+  data: {
+    labels: ['Sun','Mon\n#Motivational','Tue\n#Travel','Wed\n#WorldWide','Thu\n#Throwback','Fri\n#FunFact','Sat'],
+    datasets: [{ data: dowAvg, backgroundColor: dowColors, borderRadius: 4 }]
+  },
+  options: { ...BASE_OPTS, indexAxis: 'y', scales: { x: { ...BASE_OPTS.scales.x }, y: { ticks: { color: '#dde0f5', font: FONT } } } }
+});
+
+// Shared DOW chart for content page
+new Chart('c-dow', {
+  type: 'bar',
+  data: {
+    labels: ['Sunday','Monday\n#MotivationalMonday','Tuesday\n#TravelTuesdaySpotlight','Wednesday\n#WorldWideWednesday','Thursday\n#ThrowbackThursday','Friday\n#FunFactFriday','Saturday'],
+    datasets: [{ data: dowAvg, backgroundColor: dowColors, borderRadius: 4 }]
+  },
+  options: {
+    ...BASE_OPTS,
+    indexAxis: 'y',
+    scales: {
+      x: { ...BASE_OPTS.scales.x, title: { display: true, text: 'avg interactions', color: '#454660', font: FONT } },
+      y: { ticks: { color: '#dde0f5', font: { family: 'Geist Mono', size: 10 } } }
+    }
+  }
+});
+
+// IG DEMO chart
+new Chart('c-ig-demo', {
+  type: 'bar',
+  data: {
+    labels: ['18–24','25–34','35–44','45–54','55–64','65+'],
+    datasets: [
+      { label: 'Women', data: [3.5,25.7,24.6,10.1,3.9,1.6], backgroundColor: 'rgba(255,123,92,0.65)', borderRadius: 3 },
+      { label: 'Men',   data: [1.2,11.2,11.1,3.7,2.1,1.3],  backgroundColor: 'rgba(108,163,255,0.5)', borderRadius: 3 },
+    ]
+  },
+  options: { ...BASE_OPTS, plugins: { ...BASE_OPTS.plugins, legend: { display: true, labels: { color: '#8589b0', font: FONT, boxWidth: 10, padding: 14 } } } }
+});
+
+// ── LINKEDIN POSTS CHART ──
+const liPosts = [
+  {l:'Inclusive\nLeadership',i:565,c:14},{l:'Solidarity\nDay',i:377,c:3},
+  {l:'Human\nRights Day',i:206,c:2},{l:'Child\nMarriage',i:222,c:1},
+  {l:'Disability\nInclusion',i:239,c:0},{l:'Femicide\nStats',i:161,c:2},
+  {l:'World\nChildren\'s',i:193,c:1},{l:'Intersec-\ntionality',i:271,c:2},
+  {l:'Microag-\ngressions',i:173,c:1},{l:'Human\nRights 2',i:292,c:9},
+  {l:'D&I\n36% Profit',i:527,c:11},{l:'Green\nTransition',i:204,c:5},
+];
+new Chart('c-li-posts', {
+  type: 'bar',
+  data: {
+    labels: liPosts.map(p => p.l),
+    datasets: [
+      { label: 'Impressions', data: liPosts.map(p => p.i), backgroundColor: 'rgba(66,200,245,0.55)', borderRadius: 3 },
+      { label: 'Clicks (×10)', data: liPosts.map(p => p.c * 10), backgroundColor: 'rgba(92,232,168,0.7)', borderRadius: 3 },
+    ]
+  },
+  options: {
+    ...BASE_OPTS,
+    plugins: {
+      ...BASE_OPTS.plugins,
+      legend: { display: true, labels: { color: '#8589b0', font: FONT, boxWidth: 10, padding: 14 } },
+      tooltip: {
+        ...BASE_OPTS.plugins.tooltip,
+        callbacks: {
+          label: ctx => {
+            if (ctx.datasetIndex === 1) return ` Clicks: ${Math.round(ctx.raw / 10)}`;
+            return ` Impressions: ${ctx.raw}`;
+          }
+        }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
